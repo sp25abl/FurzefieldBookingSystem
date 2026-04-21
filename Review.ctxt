@@ -1,0 +1,21 @@
+#BlueJ class context
+comment0.target=Review
+comment0.text=\r\n\ The\ Review\ class\ stores\ a\ member\ review\ for\ a\ lesson.\r\n\ Each\ review\ contains\ a\ numeric\ rating\ and\ a\ text\ comment.\r\n\r\n\ @author\ Sai\ Veerendra\ Patibandla\r\n
+comment1.params=member\ lesson\ rating\ comment
+comment1.target=Review(Member,\ Lesson,\ int,\ java.lang.String)
+comment2.params=
+comment2.target=Member\ getMember()
+comment2.text=\r\n\ @return\ The\ member\ who\ wrote\ this\ review.\r\n
+comment3.params=
+comment3.target=Lesson\ getLesson()
+comment3.text=\r\n\ @return\ The\ lesson\ being\ reviewed.\r\n
+comment4.params=
+comment4.target=int\ getRating()
+comment4.text=\r\n\ @return\ The\ numeric\ rating\ for\ this\ review.\r\n
+comment5.params=
+comment5.target=java.lang.String\ getComment()
+comment5.text=\r\n\ @return\ The\ written\ comment\ for\ this\ review.\r\n
+comment6.params=
+comment6.target=java.lang.String\ toString()
+comment6.text=\r\n\ @return\ A\ string\ containing\ the\ review\ details.\r\n
+numComments=7
