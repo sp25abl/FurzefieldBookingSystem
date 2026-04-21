@@ -1,0 +1,7 @@
+#BlueJ class context
+comment0.target=LeisureCentreTest
+comment0.text=\r\n\ The\ LeisureCentreTest\ class\ provides\ simple\ manual\ testing\ for\ the\r\n\ leisure\ centre\ system\ in\ a\ teaching-style\ format.\r\n\r\n\ @author\ Sai\ Veerendra\ Patibandla\r\n
+comment1.params=args
+comment1.target=void\ main(java.lang.String[])
+comment1.text=\r\n\ Manual\ tester\ for\ the\ leisure\ centre\ system.\r\n
+numComments=2
