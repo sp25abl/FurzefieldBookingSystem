@@ -1,0 +1,25 @@
+# Compiled Java bytecode - never push to GitHub
+*.class
+
+# Compiled JAR - generated artifact, not source
+*.jar
+
+# BlueJ auto-generated JavaDoc folder
+doc/
+
+# Word temporary lock files
+~$*.docx
+~$*.xlsx
+
+# Report and UML files - kept in FLC_Submission instead
+FLC_Report.docx
+FLC_Report.pdf
+FLC_UML.drawio
+FLC_UML.mermaid
+FLC_UML_Mermaid.html
+UML_ClassDiagram.html
+UML_ClassDiagram.mermaid
+
+# OS files
+.DS_Store
+Thumbs.db
