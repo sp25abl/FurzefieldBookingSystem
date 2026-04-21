@@ -1,0 +1,12 @@
+#BlueJ class context
+comment0.target=ReportGenerator
+comment0.text=\r\n\ The\ ReportGenerator\ class\ creates\ the\ required\ coursework\ reports.\r\n\ It\ reports\ lesson\ attendance,\ ratings\ and\ highest\ exercise\ income.\r\n\r\n\ @author\ Sai\ Veerendra\ Patibandla\r\n
+comment1.params=leisureCentre
+comment1.target=ReportGenerator(LeisureCentre)
+comment2.params=
+comment2.target=java.lang.String\ generateLessonReport()
+comment2.text=\r\n\ Generate\ the\ lesson\ attendance\ and\ average\ rating\ report.\r\n\ @return\ A\ formatted\ report\ string\ for\ all\ lessons.\r\n
+comment3.params=
+comment3.target=java.lang.String\ generateHighestIncomeExerciseReport()
+comment3.text=\r\n\ Generate\ the\ report\ for\ the\ exercise\ type\ with\ the\ highest\ income.\r\n\ @return\ A\ formatted\ report\ string\ for\ the\ highest\ income\ exercise.\r\n
+numComments=4
