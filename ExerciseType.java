@@ -9,8 +9,29 @@ public class ExerciseType {
     private double price;
 
     public ExerciseType(String name, double price) {
+        if (name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("Exercise name cannot be null or empty.");
+        }
+        if (price < 0) {
+            throw new IllegalArgumentException("Exercise price cannot be negative.");
+        }
         this.name = name;
         this.price = price;
+    }
+
+    /**
+     * Two exercise types are equal when their names match case-insensitively.
+     */
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof ExerciseType)) return false;
+        return name.equalsIgnoreCase(((ExerciseType) other).name);
+    }
+
+    @Override
+    public int hashCode() {
+        return name.toLowerCase().hashCode();
     }
 
     /**
