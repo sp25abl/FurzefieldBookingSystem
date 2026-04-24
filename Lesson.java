@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * The Lesson class stores all details for one exercise lesson.
@@ -18,6 +20,24 @@ public class Lesson {
 
     public Lesson(String lessonId, ExerciseType exerciseType, int weekendNumber,
                   DayOfWeekSlot day, TimeSlot timeSlot, int capacity) {
+        if (lessonId == null || lessonId.isEmpty()) {
+            throw new IllegalArgumentException("Lesson ID cannot be null or empty.");
+        }
+        if (exerciseType == null) {
+            throw new IllegalArgumentException("Exercise type cannot be null.");
+        }
+        if (day == null) {
+            throw new IllegalArgumentException("Day cannot be null.");
+        }
+        if (timeSlot == null) {
+            throw new IllegalArgumentException("Time slot cannot be null.");
+        }
+        if (weekendNumber < 1) {
+            throw new IllegalArgumentException("Weekend number must be at least 1.");
+        }
+        if (capacity < 1) {
+            throw new IllegalArgumentException("Capacity must be at least 1.");
+        }
         this.lessonId = lessonId;
         this.exerciseType = exerciseType;
         this.weekendNumber = weekendNumber;
@@ -92,40 +112,45 @@ public class Lesson {
 
     /**
      * Add a booking to this lesson.
+     * Package-private: only LeisureCentre should invoke this so capacity and
+     * time-conflict guards cannot be bypassed.
      * @param booking The booking to add.
      */
-    public void addBooking(Booking booking) {
+    void addBooking(Booking booking) {
         bookings.add(booking);
     }
 
     /**
      * Remove a booking from this lesson.
+     * Package-private: only LeisureCentre should invoke this.
      * @param booking The booking to remove.
      */
-    public void removeBooking(Booking booking) {
+    void removeBooking(Booking booking) {
         bookings.remove(booking);
     }
 
     /**
      * Add a review to this lesson.
+     * Package-private: only LeisureCentre should invoke this so the attendance
+     * guard in addReview cannot be bypassed.
      * @param review The review to add.
      */
-    public void addReview(Review review) {
+    void addReview(Review review) {
         reviews.add(review);
     }
 
     /**
-     * @return All bookings stored for this lesson.
+     * @return An unmodifiable view of the bookings for this lesson.
      */
-    public ArrayList<Booking> getBookings() {
-        return bookings;
+    public List<Booking> getBookings() {
+        return Collections.unmodifiableList(bookings);
     }
 
     /**
-     * @return All reviews stored for this lesson.
+     * @return An unmodifiable view of the reviews for this lesson.
      */
-    public ArrayList<Review> getReviews() {
-        return reviews;
+    public List<Review> getReviews() {
+        return Collections.unmodifiableList(reviews);
     }
 
     /**

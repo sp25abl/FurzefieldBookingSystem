@@ -11,6 +11,15 @@ public class Booking {
     private BookingStatus status;
 
     public Booking(String bookingId, Member member, Lesson lesson) {
+        if (bookingId == null || bookingId.isEmpty()) {
+            throw new IllegalArgumentException("Booking ID cannot be null or empty.");
+        }
+        if (member == null) {
+            throw new IllegalArgumentException("Member cannot be null.");
+        }
+        if (lesson == null) {
+            throw new IllegalArgumentException("Lesson cannot be null.");
+        }
         this.bookingId = bookingId;
         this.member = member;
         this.lesson = lesson;

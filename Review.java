@@ -11,6 +11,12 @@ public class Review {
     private String comment;
 
     public Review(Member member, Lesson lesson, int rating, String comment) {
+        if (member == null) {
+            throw new IllegalArgumentException("Member cannot be null.");
+        }
+        if (lesson == null) {
+            throw new IllegalArgumentException("Lesson cannot be null.");
+        }
         if (rating < 1 || rating > 5) {
             throw new IllegalArgumentException("Rating must be between 1 and 5.");
         }
