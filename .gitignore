@@ -1,6 +1,9 @@
 # Compiled Java bytecode - never push to GitHub
 *.class
 
+# BlueJ context files - editor metadata, not source
+*.ctxt
+
 # Compiled JAR - generated artifact, not source
 *.jar
 
