@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * The LeisureCentre class manages members, lessons, bookings and reviews.
@@ -24,38 +26,38 @@ public class LeisureCentre {
     }
 
     /**
-     * @return All members stored in the system.
+     * @return An unmodifiable view of all members in the system.
      */
-    public ArrayList<Member> getMembers() {
-        return members;
+    public List<Member> getMembers() {
+        return Collections.unmodifiableList(members);
     }
 
     /**
-     * @return All exercise types stored in the system.
+     * @return An unmodifiable view of all exercise types in the system.
      */
-    public ArrayList<ExerciseType> getExerciseTypes() {
-        return exerciseTypes;
+    public List<ExerciseType> getExerciseTypes() {
+        return Collections.unmodifiableList(exerciseTypes);
     }
 
     /**
-     * @return All lessons stored in the system.
+     * @return An unmodifiable view of all lessons in the system.
      */
-    public ArrayList<Lesson> getLessons() {
-        return lessons;
+    public List<Lesson> getLessons() {
+        return Collections.unmodifiableList(lessons);
     }
 
     /**
-     * @return All bookings stored in the system.
+     * @return An unmodifiable view of all bookings in the system.
      */
-    public ArrayList<Booking> getBookings() {
-        return bookings;
+    public List<Booking> getBookings() {
+        return Collections.unmodifiableList(bookings);
     }
 
     /**
-     * @return All reviews stored in the system.
+     * @return An unmodifiable view of all reviews in the system.
      */
-    public ArrayList<Review> getReviews() {
-        return reviews;
+    public List<Review> getReviews() {
+        return Collections.unmodifiableList(reviews);
     }
 
     /**
@@ -390,7 +392,9 @@ public class LeisureCentre {
                 reviewCount++;
             }
 
-            if (booking.getBookingId().equals("B2") && lessons.size() > 5) {
+            // Demonstrate a booking change exactly once, on the very first
+            // seeded booking. This exercises the CHANGED status in the demo data.
+            if (i == 0 && lessons.size() > 5) {
                 changeBooking(booking.getBookingId(), lessons.get(5).getLessonId());
             }
         }
