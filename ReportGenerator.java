@@ -1,4 +1,4 @@
-import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The ReportGenerator class creates the required coursework reports.
@@ -18,15 +18,17 @@ public class ReportGenerator {
      * @return A formatted report string for all lessons.
      */
     public String generateLessonReport() {
-        String report = "Lesson attendance and average rating report\n";
-        ArrayList<Lesson> lessons = leisureCentre.getLessons();
+        StringBuilder report = new StringBuilder("Lesson attendance and average rating report\n");
+        List<Lesson> lessons = leisureCentre.getLessons();
         for (Lesson lesson : lessons) {
-            report = report + lesson.getLessonId() + " - " + lesson.getDay() + " "
-                    + lesson.getTimeSlot() + " - " + lesson.getExerciseType().getName()
-                    + " | Members: " + lesson.getBookedCount()
-                    + " | Average rating: " + String.format("%.2f", lesson.getAverageRating()) + "\n";
+            report.append(lesson.getLessonId()).append(" - ").append(lesson.getDay()).append(" ")
+                    .append(lesson.getTimeSlot()).append(" - ").append(lesson.getExerciseType().getName())
+                    .append(" | Members: ").append(lesson.getBookedCount())
+                    .append(" | Average rating: ")
+                    .append(lesson.getReviews().isEmpty() ? "N/A" : String.format("%.2f", lesson.getAverageRating()))
+                    .append("\n");
         }
-        return report;
+        return report.toString();
     }
 
     /**
@@ -34,7 +36,7 @@ public class ReportGenerator {
      * @return A formatted report string for the highest income exercise.
      */
     public String generateHighestIncomeExerciseReport() {
-        ArrayList<ExerciseType> exerciseTypes = leisureCentre.getExerciseTypes();
+        List<ExerciseType> exerciseTypes = leisureCentre.getExerciseTypes();
         ExerciseType bestExercise = null;
         double highestIncome = -1.0;
 
